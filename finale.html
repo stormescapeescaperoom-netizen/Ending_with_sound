@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canale Missione</title>
+  <style>
+    body {
+      background: black;
+      color: #00ff88;
+      font-family: monospace;
+      padding: 20px;
+      text-align: center;
+    }
+    #message {
+      white-space: pre-line;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+    .hidden {
+      display: none;
+    }
+    .btn {
+      background-color: #111;
+      border: 2px solid #00ff88;
+      color: #00ff88;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+    .btn:hover {
+      background-color: #00ff88;
+      color: black;
+    }
+    #finalImage {
+      margin-top: 20px;
+      max-width: 100%;
+      border: 2px solid #00ff88;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Canale Missione</h2>
+  <div id="message"></div>
+  <button id="ackBtn" class="btn hidden">Comprendo</button>
+  <button id="closeBtn" class="btn hidden">Chiudi</button>
+  <img id="finalImage" src="un-gruppo-di-4-scenziati-in-prigione--stile-star-w.png" class="hidden" alt="Squadra catturata">
+
+  <!-- Audio locali -->
+  <audio id="typeSound" src="typewriter.mp3"></audio>
+  <audio id="glitchSound" src="glitch.mp3"></audio>
+  <audio id="alarmSound" src="alarm.mp3"></audio>
+
+  <script>
+    const messageEl = document.getElementById("message");
+    const ackBtn = document.getElementById("ackBtn");
+    const closeBtn = document.getElementById("closeBtn");
+    const finalImage = document.getElementById("finalImage");
+
+    const typeSound = document.getElementById("typeSound");
+    const glitchSound = document.getElementById("glitchSound");
+    const alarmSound = document.getElementById("alarmSound");
+
+    const text = "Benvenuto, Squadra Z.\nAccesso al canale riservato in corso...";
+    const finalText = "\n\nATTENZIONE: siete in possesso di informazioni classificate livello OMEGA.\nPer ordine dell'Impero siete ora precettati.\nUnità di cattura inviate.";
+
+    let i = 0;
+
+    function typeWriter(txt, callback) {
+      if (i < txt.length) {
+        messageEl.textContent += txt.charAt(i);
+        if (txt.charAt(i) !== " " && txt.charAt(i) !== "\n") {
+          typeSound.currentTime = 0;
+          typeSound.play().catch(()=>{});
+        }
+        i++;
+        setTimeout(() => typeWriter(txt, callback), 50);
+      } else if (callback) {
+        callback();
+      }
+    }
+
+    function showFinalMessage() {
+      let j = 0;
+      function typeFinal() {
+        if (j < finalText.length) {
+          messageEl.textContent += finalText.charAt(j);
+          if (finalText.charAt(j) !== " " && finalText.charAt(j) !== "\n") {
+            typeSound.currentTime = 0;
+            typeSound.play().catch(()=>{});
+          }
+          j++;
+          setTimeout(typeFinal, 50);
+        } else {
+          ackBtn.classList.remove("hidden");
+          closeBtn.classList.remove("hidden");
+        }
+      }
+      glitchSound.play().catch(()=>{});
+      setTimeout(() => { alarmSound.play().catch(()=>{}); }, 1000);
+      typeFinal();
+    }
+
+    typeWriter(text, () => {
+      setTimeout(showFinalMessage, 1500);
+    });
+
+    closeBtn.addEventListener("click", () => {
+      finalImage.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
